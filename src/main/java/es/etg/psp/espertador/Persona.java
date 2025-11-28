@@ -8,10 +8,9 @@ import lombok.Data;
 abstract class Persona extends Thread {
     protected String nombre;
     
-    private static final String MSG_LEVANTADO = " se ha levantado después de ";
-    private static final String MSG_INTERRUMPIDO = " fue interrumpido/a mientras se levantaba";
-    private static final String SEGUNDOS = " segundos";
-    private static final int NUMERO = 1000;
+    private final String MSG_LEVANTADO = "%s se ha levantado después de &t segundos.";
+    private final String MSG_INTERRUMPIDO = "%s fue interrumpido/a mientras se levantaba";
+    private final int NUMERO = 1000;
     
     @Override
     public void run() {
@@ -20,10 +19,10 @@ abstract class Persona extends Thread {
         try {
             Thread.sleep(tiempo * NUMERO);
             
-            System.out.println(nombre + MSG_LEVANTADO + tiempo + SEGUNDOS);
+            System.out.println(String.format(MSG_LEVANTADO, nombre, tiempo));
             
         } catch (InterruptedException e) {
-            System.out.println(nombre + MSG_INTERRUMPIDO);
+            System.out.println(String.format(MSG_INTERRUMPIDO, nombre));
         }
     }
 }
